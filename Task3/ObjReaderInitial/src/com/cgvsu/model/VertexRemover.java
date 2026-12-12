@@ -75,6 +75,11 @@ public final class VertexRemover {
         // Обрабатываем полигоны
         for (Polygon polygon : source.polygons) {
 
+            if (polygon == null) {
+                throw new IllegalArgumentException(
+                        "Model contains null polygon");
+            }
+
             boolean touchesRemovedVertex = false;
 
             for (Integer vertexIndex : polygon.getVertexIndices()) {
